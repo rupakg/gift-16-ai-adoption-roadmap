@@ -68,6 +68,12 @@
 .status { margin: 0; font-size: var(--text-sm); }
 .fallback { width: 100%; }
 
+.data-line { display: flex; align-items: center; gap: var(--space-3); }
+.stop-sign { flex: none; width: 2rem; height: 2rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.built-from p { margin: 0; }
+.built-from ul { margin: var(--space-2) 0; padding-left: var(--space-5); }
+
 /* Print: only the roadmap sheet, one page on A4 and Letter. Black on white on purpose (ink and photocopies). */
 @page { margin: 10mm; }
 @media print {
@@ -78,6 +84,8 @@
   .container, .container--narrow { max-width: none; padding: 0; }
   .print-sheet { display: block; font-size: 9.5pt; line-height: 1.3; color: #000; }
   .print-sheet p, .print-sheet ul { max-width: none; margin: 0 0 1.2mm; }
+  .print-sheet .data-line { gap: 2mm; }
+  .data-line .stop-sign { width: 6.5mm; height: 6.5mm; }
   .p-head { display: flex; align-items: center; justify-content: space-between; gap: 6mm; margin-bottom: 2mm; }
   .p-head .p-title { font-size: 17pt; margin: 0; letter-spacing: 0; }
   .p-mark { width: 13mm; height: 13mm; flex: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

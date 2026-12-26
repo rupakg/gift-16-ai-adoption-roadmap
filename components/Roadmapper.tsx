@@ -1,5 +1,6 @@
 "use client";
 
+import StopSign from "./StopSign";
 import { useEffect, useRef, useState } from "react";
 import { QUESTIONS, CAVEAT, buildRoadmap, missingQuestions, roadmapText } from "../lib/roadmap.mjs";
 import { loadState, saveState, clearState } from "../lib/store.mjs";
@@ -137,7 +138,7 @@ export default function Roadmapper() {
               <p className="eyebrow">{plan.pace}</p>
               <h3>First step this week</h3>
               <p>{plan.first}</p>
-              <p className="help">{plan.dataLine}</p>
+              <p className="help data-line"><StopSign /><span>{plan.dataLine}</span></p>
             </div>
             <ol className="phases">
               {plan.phases.map((ph, i) => (
@@ -155,9 +156,13 @@ export default function Roadmapper() {
                 </li>
               ))}
             </ol>
-            <p className="help">
-              Built from these answers. {plan.basis.map((b) => `${b.label}: ${b.value}`).join(". ")}. Change any answer above and the roadmap updates.
-            </p>
+            <div className="help built-from">
+              <p>Built from these answers:</p>
+              <ul>
+                {plan.basis.map((b) => <li key={b.label}>{b.label}: {b.value}</li>)}
+              </ul>
+              <p>Change any answer above and the roadmap updates.</p>
+            </div>
             <div className="actions">
               <button type="button" className="btn" onClick={() => window.print()}>Print the roadmap</button>
               <button type="button" className="btn btn--ghost" onClick={copy}>Copy as text</button>

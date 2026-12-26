@@ -1,3 +1,4 @@
+import StopSign from "./StopSign";
 import { config } from "../lib/gift";
 import { CAVEAT } from "../lib/roadmap.mjs";
 import RoadMark from "./RoadMark";
@@ -23,7 +24,7 @@ export default function PrintSheet({ plan }: { plan: Roadmap | null }) {
             <li><strong>{plan.pace}</strong></li>
           </ul>
           <p className="p-first"><strong>First step this week:</strong> {plan.first}</p>
-          <p className="p-first">{plan.dataLine}</p>
+          <p className="p-first data-line"><StopSign /><span>{plan.dataLine}</span></p>
           {plan.phases.map((ph) => (
             <section className="p-phase" key={ph.range}>
               <h2 className="p-h2">{ph.range}: {ph.title}</h2>
