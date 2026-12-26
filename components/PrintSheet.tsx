@@ -16,12 +16,12 @@ export default function PrintSheet({ plan }: { plan: Roadmap | null }) {
         <p>Answer the six questions in the app to build a roadmap, then print it.</p>
       ) : (
         <>
-          <p className="p-basis">
+          <ul className="p-basis">
             {plan.basis.map((b) => (
-              <span key={b.label}><strong>{b.label}:</strong> {b.value}. </span>
+              <li key={b.label}><strong>{b.label}:</strong> {b.value}</li>
             ))}
-            <strong>{plan.pace}.</strong>
-          </p>
+            <li><strong>{plan.pace}</strong></li>
+          </ul>
           <p className="p-first"><strong>First step this week:</strong> {plan.first}</p>
           <p className="p-first">{plan.dataLine}</p>
           {plan.phases.map((ph) => (
@@ -31,8 +31,15 @@ export default function PrintSheet({ plan }: { plan: Roadmap | null }) {
               <ul className="p-list">
                 {ph.actions.map((a) => <li key={a}><span className="pbox" />{a}</li>)}
               </ul>
-              <p className="p-checks"><strong>{ph.checkLabel}:</strong> {ph.checks.join(" ")}</p>
-              <p className="p-notes">My changes:</p>
+              <div className="p-end">
+                <div>
+                  <p className="p-checks"><strong>{ph.checkLabel}:</strong></p>
+                  <ol className="p-questions">
+                    {ph.checks.map((c) => <li key={c}>{c}</li>)}
+                  </ol>
+                </div>
+                <p className="p-notes">My changes:</p>
+              </div>
             </section>
           ))}
         </>
