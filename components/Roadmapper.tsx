@@ -26,6 +26,7 @@ export default function Roadmapper() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [jump, setJump] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
+  const startOver = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const s = loadState(storage());
@@ -151,7 +152,7 @@ export default function Roadmapper() {
                   </ul>
                   <div className="checks">
                     <h4>{ph.checkLabel}</h4>
-                    <ul>{ph.checks.map((c) => <li key={c}>{c}</li>)}</ul>
+                    <ol>{ph.checks.map((c) => <li key={c}>{c}</li>)}</ol>
                   </div>
                 </li>
               ))}
@@ -167,14 +168,14 @@ export default function Roadmapper() {
               <button type="button" className="btn" onClick={() => window.print()}>Print the roadmap</button>
               <button type="button" className="btn btn--ghost" onClick={copy}>Copy as text</button>
               <button type="button" className="btn btn--ghost" onClick={toQuestions}>Change answers</button>
-              <button type="button" className="btn btn--ghost" onClick={() => setConfirmReset(true)}>Start over</button>
+              <button type="button" className="btn btn--ghost" ref={startOver} onClick={() => setConfirmReset(true)}>Start over</button>
             </div>
             {confirmReset && (
               <div className="card confirm" role="alertdialog" aria-labelledby="reset-q">
                 <p id="reset-q">Clear all six answers and this roadmap?</p>
                 <div className="actions">
                   <button type="button" className="btn" autoFocus onClick={reset}>Clear my answers</button>
-                  <button type="button" className="btn btn--ghost" onClick={() => setConfirmReset(false)}>Keep them</button>
+                  <button type="button" className="btn btn--ghost" onClick={() => { setConfirmReset(false); startOver.current?.focus(); }}>Keep them</button>
                 </div>
               </div>
             )}

@@ -131,6 +131,8 @@ await clickText("Start over"); await sleep(150);
 check(await has("[role=alertdialog]") && await has(".result"), "Start over asks first");
 await clickText("Keep them"); await sleep(100);
 check(!(await has("[role=alertdialog]")) && await has(".result"), "Keep them leaves the roadmap");
+check(await ev(`document.activeElement.textContent === "Start over"`), "focus returns to Start over");
+check(await ev(`[".issue", ".status"].every(s => getComputedStyle(document.querySelector(s)).display !== "none")`), "empty live regions are not display:none");
 await clickText("Start over"); await sleep(150); await clickText("Clear my answers"); await sleep(400);
 check(!(await has(".result")) && (await ev(`localStorage.getItem(${JSON.stringify(KEY)}) === null && !document.querySelector('input:checked')`)), "Clear my answers removes the roadmap and the saved data");
 await open();
