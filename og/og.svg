@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1200" height="630" fill="#F7F6F3"/>
+  <rect width="1200" height="14" fill="#7A3E2B"/>
+  <text x="80" y="120" font-size="26" letter-spacing="5" fill="#5E5D59">PLAYING SANTA: GIFTS UNWRAPPED</text>
+  <text x="80" y="250" font-size="84" font-weight="700" fill="#111">AI Adoption</text>
+  <text x="80" y="345" font-size="84" font-weight="700" fill="#111">Roadmap</text>
+  <text x="80" y="440" font-size="84" font-weight="700" fill="#7A3E2B">30-60-90</text>
+  <rect x="80" y="496" width="170" height="52" rx="6" fill="#7A3E2B"/>
+  <text x="165" y="531" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Gift 16</text>
+  <text x="274" y="531" font-size="28" fill="#5E5D59">A starting point, not advice</text>
+  <g transform="translate(750 130) scale(5.9)">
+    <rect width="64" height="64" rx="14" fill="#7A3E2B"/>
+    <path d="M22 58 C22 44 44 46 44 34 C44 24 24 24 24 14 C24 11 25 9 27 6" fill="none" stroke="#FBF6EE" stroke-width="11" stroke-linecap="round"/>
+    <path d="M22 58 C22 44 44 46 44 34 C44 24 24 24 24 14 C24 11 25 9 27 6" fill="none" stroke="#7A3E2B" stroke-width="2" stroke-dasharray="4 5"/>
+    <g fill="#E3BE6E"><circle cx="44" cy="51" r="6"/><circle cx="18" cy="35" r="6"/><circle cx="45" cy="14" r="6"/></g>
+    <g font-size="6.5" font-weight="700" fill="#111" text-anchor="middle"><text x="44" y="53.3">30</text><text x="18" y="37.3">60</text><text x="45" y="16.3">90</text></g>
+  </g>
+</svg>
