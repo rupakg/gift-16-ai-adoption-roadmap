@@ -1,19 +1,25 @@
-import { gift } from "../lib/gift";
-import FadeRise from "../components/FadeRise";
-import DataAsOf from "../components/DataAsOf";
+import { gift, config } from "../lib/gift";
+import { CAVEAT } from "../lib/roadmap.mjs";
+import RoadMark from "../components/RoadMark";
+import Roadmapper from "../components/Roadmapper";
 import ShareButton from "../components/ShareButton";
-import sample from "../data/sample.json";
 
 export default function Page() {
   return (
     <>
-      <FadeRise as="h1">{gift.name}</FadeRise>
-      <FadeRise index={1}>
-        <p>REPLACE: what this gift does, in a sentence or two.</p>
-      </FadeRise>
-      {/* App content goes here */}
-      <DataAsOf date={sample.dataAsOf} />
-      <ShareButton title={gift.name} />
+      <section className="hero screen-only">
+        <div className="hero-text">
+          <p className="eyebrow">{config.seriesName}</p>
+          <h1 className="fx-fade-rise">{gift.name}</h1>
+          <p className="lead fx-fade-rise" style={{ ["--i" as string]: 1 }}>
+            Answer six questions and get a three-month template for bringing AI tools into everyday work. Change it to fit, then print it.
+          </p>
+        </div>
+        <RoadMark className="hero-art fx-fade-rise" />
+      </section>
+      <p className="notice screen-only" id="caveat">{CAVEAT}</p>
+      <Roadmapper />
+      <div className="screen-only"><ShareButton title={gift.name} /></div>
     </>
   );
 }

@@ -7,10 +7,10 @@ import { config, gift } from "../lib/gift";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 
-const site = gift.appUrl || `https://gift-${String(gift.n).padStart(2, "0")}-${gift.slug}.vercel.app`; // planned Vercel URL until appUrl is set in the series config
-const description = "REPLACE: one sentence on what this gift does.";
+const site = gift.appUrl || "https://gift-16-ai-adoption-roadmap.vercel.app"; // planned Vercel URL until appUrl is set in the series config
+const description = "Six questions to a 30-60-90 day template for bringing AI tools into your work, with a print view. A starting point, not advice. Free, and your answers stay in your browser.";
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: gift.accent, colorScheme: "light" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
