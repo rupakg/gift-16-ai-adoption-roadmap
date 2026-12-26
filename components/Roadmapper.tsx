@@ -131,7 +131,7 @@ export default function Roadmapper() {
 
         {plan && (
           <section className="result" aria-labelledby="roadmap-title">
-            <h2 id="roadmap-title" ref={heading} tabIndex={-1}>Your 30-60-90 roadmap</h2>
+            <h2 id="roadmap-title" ref={heading} tabIndex={-1}>Your <span className="nowrap">30-60-90</span> roadmap</h2>
             <p className="notice">{CAVEAT}</p>
             <div className="card first fx-fade-rise">
               <p className="eyebrow">{plan.pace}</p>
@@ -156,7 +156,7 @@ export default function Roadmapper() {
               ))}
             </ol>
             <p className="help">
-              Built from: {plan.basis.map((b) => `${b.label}: ${b.value}`).join(". ")}. Change any answer above and the roadmap updates.
+              Built from these answers. {plan.basis.map((b) => `${b.label}: ${b.value}`).join(". ")}. Change any answer above and the roadmap updates.
             </p>
             <div className="actions">
               <button type="button" className="btn" onClick={() => window.print()}>Print the roadmap</button>

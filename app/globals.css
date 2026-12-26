@@ -8,6 +8,8 @@
 .footer-credit a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .footer-follow a { justify-content: center; min-width: var(--tap); }
 
+.nowrap { white-space: nowrap; }
+
 /* Hero */
 .hero { display: grid; gap: var(--space-4); align-items: center; margin-bottom: var(--space-5); }
 .hero h1 { margin-bottom: var(--space-3); }
@@ -61,7 +63,7 @@
 .checks ul { margin: 0; padding-left: var(--space-5); }
 
 .actions { display: grid; gap: var(--space-3); }
-@media (min-width: 600px) { .actions { grid-template-columns: repeat(auto-fit, max-content); } }
+@media (min-width: 600px) { .actions { display: flex; flex-wrap: wrap; } }
 .confirm { border-color: var(--accent); background: var(--accent-soft); }
 .status { margin: 0; font-size: var(--text-sm); }
 .fallback { width: 100%; }
